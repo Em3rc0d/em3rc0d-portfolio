@@ -69,6 +69,10 @@ Las etiquetas `FIELD / SYSTEM / PRODUCT` del hero se iluminan en sincronía. El 
 - Lint, typecheck, build y la suite completa de Playwright (incluido axe).
 - Capturas y video: estática vs. cinemática.
 
+## Línea base (2026-12-14, antes de cambios)
+
+Prueba de laboratorio existente (390×844, 150 ms de latencia, 1,6 Mbps, CPU 4× más lenta, Chromium), tres corridas: LCP 1120 / 964 / 976 ms (mediana 976 ms), CLS 0,0036, 426 elementos DOM. Límites derivados para el prototipo: LCP ≤ 1232 ms (máximo × 1,1) y CLS ≤ 0,024 (línea base + 0,02).
+
 ## Entrega
 
 Commits en la rama y un PR borrador hacia `develop` con la evidencia, para que corran CI y la preview de Vercel. Sin merge hasta que Eduardo decida.
