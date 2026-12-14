@@ -247,6 +247,35 @@ export const notes: readonly NoteRecord[] = [
       "EXPLORING — M4B-07 is next. Cross-source logical opportunity identity, deduplication, OPEN/CLOSED/STALE lifecycle and freshness semantics are not claimed complete.",
     publicability: "PUBLIC",
   },
+  {
+    "id": "N-09",
+    "slug": "two-landing-page-journeys",
+    "title": "Two landing pages, two ways to decide",
+    "thesis": "A product catalog and a custom service need different paths to an inquiry.",
+    "sections": [
+      {
+        "heading": "Peruvian Polar Baby",
+        "body": "This fictional textile brand leads with a catalog. Visitors can compare the three sample pieces and open an example inquiry for the one that interests them.",
+        "demo": {
+          "label": "Open the Polar demo",
+          "href": "https://peruvian-polar-baby-preview.farid-merino1673.workers.dev/?lang=en"
+        }
+      },
+      {
+        "heading": "Pliego Estudio",
+        "body": "This fictional bookbinding studio starts with what a customer needs to specify for a commission. It explains the order process before showing examples.",
+        "demo": {
+          "label": "Open the Pliego demo",
+          "href": "https://pliego-estudio-preview.farid-merino1673.workers.dev/en/"
+        }
+      }
+    ],
+    "currentBoundary": "Both are concept demos generated from the same spec-driven toolkit. Inquiries are simulated. These examples show the interfaces and their flows. They provide no evidence of customer results or conversion.",
+    "state": "BUILT_VERIFIED",
+    "territory": "BUILDING",
+    "relatedEvidenceIds": [],
+    "publicability": "PUBLIC"
+  },
 ] as const;
 
 export const publicNotes = notes.filter((note) => note.publicability !== "PRIVATE");

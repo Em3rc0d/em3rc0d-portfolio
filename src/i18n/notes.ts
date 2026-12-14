@@ -5,6 +5,29 @@ import type { Locale } from "./config";
 type NoteCopy = Pick<NoteRecord, "title" | "thesis" | "sections"> & { currentBoundary?: string };
 
 const es: Record<string, NoteCopy> = {
+  "two-landing-page-journeys": {
+    "title": "Dos landings para dos decisiones de compra",
+    "thesis": "Un catálogo de productos y un servicio por encargo necesitan recorridos distintos para llegar a una consulta.",
+    "sections": [
+      {
+        "heading": "Peruvian Polar Baby",
+        "body": "La marca ficticia de textiles abre con el catálogo. El visitante puede comparar tres piezas de muestra y abrir una consulta de ejemplo por la que le interesa.",
+        "demo": {
+          "label": "Abrir la demo de Polar",
+          "href": "https://peruvian-polar-baby-preview.farid-merino1673.workers.dev/"
+        }
+      },
+      {
+        "heading": "Pliego Estudio",
+        "body": "El taller ficticio de encuadernación empieza por los datos que necesita para preparar un encargo. Luego muestra el proceso y ejemplos para orientar la decisión.",
+        "demo": {
+          "label": "Abrir la demo de Pliego",
+          "href": "https://pliego-estudio-preview.farid-merino1673.workers.dev/"
+        }
+      }
+    ],
+    "currentBoundary": "Ambas son demos conceptuales generadas con la misma plantilla basada en especificaciones. Las consultas son simuladas. Los ejemplos demuestran las interfaces y sus recorridos. No se han medido resultados para clientes ni conversiones."
+  },
   "no-data-is-not-zero": {
     title: "NO_DATA no es cero.",
     thesis: "La ausencia es un estado. Convertirla en un valor numérico cambia el significado del sistema.",
@@ -83,6 +106,29 @@ const es: Record<string, NoteCopy> = {
 };
 
 const pt: Record<string, NoteCopy> = {
+  "two-landing-page-journeys": {
+    "title": "Duas páginas para duas decisões de compra",
+    "thesis": "Um catálogo de produtos e um serviço sob encomenda precisam de caminhos diferentes até a consulta.",
+    "sections": [
+      {
+        "heading": "Peruvian Polar Baby",
+        "body": "A marca fictícia de têxteis apresenta primeiro o catálogo. O visitante pode comparar três peças de exemplo e abrir uma consulta simulada sobre a que mais interessa.",
+        "demo": {
+          "label": "Abrir a demo de Polar em inglês",
+          "href": "https://peruvian-polar-baby-preview.farid-merino1673.workers.dev/?lang=en"
+        }
+      },
+      {
+        "heading": "Pliego Estudio",
+        "body": "O estúdio fictício de encadernação começa pelos dados necessários para uma encomenda. Em seguida, apresenta o processo e exemplos para orientar a decisão.",
+        "demo": {
+          "label": "Abrir a demo de Pliego em inglês",
+          "href": "https://pliego-estudio-preview.farid-merino1673.workers.dev/en/"
+        }
+      }
+    ],
+    "currentBoundary": "As duas demos conceituais usam a mesma ferramenta baseada em especificações. As consultas são simuladas. Os exemplos demonstram as interfaces e seus fluxos. Não há resultados de clientes nem medições de conversão."
+  },
   "no-data-is-not-zero": {
     title: "NO_DATA não é zero.",
     thesis: "Ausência é um estado. Convertê-la em um valor numérico muda o significado do sistema.",
