@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests', timeout: 60_000, expect: { timeout: 10_000 },
+  testDir: './tests', testIgnore: ['unit/**'], timeout: 60_000, expect: { timeout: 10_000 },
   fullyParallel: true, workers: 2, retries: 0,
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]],
   use: {

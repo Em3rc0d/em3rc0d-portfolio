@@ -30,6 +30,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:budget
+      - run: npm run test:unit
       - name: Responsive, accessibility, interaction and scene contracts
         run: npm test
       - name: Routes, links, metadata, structured data and share images
