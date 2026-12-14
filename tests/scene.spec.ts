@@ -131,6 +131,15 @@ test.describe('desktop cinematic hero', () => {
     await expect(hero(page)).toHaveAttribute('data-scene-stage', 'system');
   });
 
+  test('a lost WebGL context restores the photo, and the scene comes back', async ({ page }) => {
+    await page.goto('/');
+    await expect(hero(page)).toHaveAttribute('data-scene-ready', 'true', { timeout: 8000 });
+    await page.evaluate(() => { const gl = document.querySelector<HTMLCanvasElement>('.cinema-scene-canvas')!.getContext('webgl2')!; Object.assign(window, { __lose: gl.getExtension('WEBGL_lose_context') }); (window as unknown as { __lose: WEBGL_lose_context }).__lose.loseContext(); });
+    await expect(hero(page)).toHaveAttribute('data-scene-ready', 'false');
+    await page.evaluate(() => (window as unknown as { __lose: WEBGL_lose_context }).__lose.restoreContext());
+    await expect(hero(page)).toHaveAttribute('data-scene-ready', 'true', { timeout: 8000 });
+  });
+
   test('scroll stays smooth', async ({ page }, info) => {
     await page.addInitScript(() => {
       const samples = { frames: [] as number[], longTasks: [] as number[] };

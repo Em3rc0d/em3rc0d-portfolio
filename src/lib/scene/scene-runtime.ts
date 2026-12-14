@@ -303,7 +303,7 @@ export function createScene(host: HTMLDivElement): SceneRuntime {
   };
   const onVisibility = () => { if (document.hidden) cancel(); else request(); };
   const onContextLost = (event: Event) => { event.preventDefault(); lost = true; cancel(); setReady(false); canvas.style.opacity = "0"; host.dataset.quality = "STATIC"; };
-  const onContextRestored = () => { lost = false; canvas.style.opacity = ""; request(); };
+  const onContextRestored = () => { lost = false; rendered = 0; canvas.style.opacity = ""; request(); };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("pointermove", onPointer, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
