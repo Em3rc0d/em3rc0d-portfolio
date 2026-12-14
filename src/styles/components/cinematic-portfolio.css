@@ -81,3 +81,22 @@
   .menu-toggle{margin-left:auto;flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){.cinema-project .cinema-background,.cinema-mini-project{transition:none}.cinema-project:hover .cinema-background,.cinema-mini-project:hover{transform:none}}
+
+/* Cinematic hero: live Field → System → Product scene (desktop), photo hero otherwise. */
+.cinema-scene-slot{position:absolute;z-index:1;top:0;right:0;bottom:0;width:52%;pointer-events:none;overflow:hidden}
+.cinema-scene-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .8s var(--ease)}
+.cinema-scene-label{position:absolute;left:0;top:0;opacity:0;margin:-.35rem 0 0 .85rem;font-family:var(--font-mono),monospace;font-size:.625rem;letter-spacing:.14em;color:var(--copper);white-space:nowrap;transition:opacity .35s var(--ease)}
+.cinema-gap-label{margin:0 0 0 -3.2rem;color:#9aa6b0}
+.cinema-hero .hero-background{transition:opacity 1.2s var(--ease),transform 700ms var(--ease)}
+.cinema-hero[data-scene-ready=true] .hero-background{opacity:.2}
+.cinema-coordinates{transition:opacity .6s var(--ease)}
+.cinema-hero[data-scene-ready=true] .cinema-coordinates{opacity:0}
+.cinema-pipeline [data-stage] b{color:#8e9893;transition:color .4s var(--ease)}
+.cinema-hero[data-scene-stage=field] [data-stage=field] b,.cinema-hero[data-scene-stage=system] [data-stage=system] b,.cinema-hero[data-scene-stage=product] [data-stage=product] b{color:var(--copper)}
+.cinema-stage-captions{position:absolute;right:0;bottom:118px;z-index:2;max-width:31ch;padding-right:14px;border-right:1px solid var(--copper);text-align:right}
+.cinema-stage-caption{display:none;margin:0;font-family:var(--font-mono),monospace;font-size:.75rem;line-height:1.7;letter-spacing:.04em;color:#ddd3c9}
+.cinema-hero[data-scene-stage=field] [data-caption=field],.cinema-hero[data-scene-stage=system] [data-caption=system],.cinema-hero[data-scene-stage=product] [data-caption=product]{display:block}
+@media (max-width:760px){
+  .cinema-scene-slot{display:none}
+  .cinema-stage-captions{position:static;margin-top:26px;max-width:34ch;padding:0 0 0 12px;border-right:0;border-left:1px solid var(--copper);text-align:left}
+}

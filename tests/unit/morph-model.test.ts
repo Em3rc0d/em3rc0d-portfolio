@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildStory, stageBlend, stageFor } from "../../src/lib/scene/morph-model.ts";
+import { buildStory, heroProgress, stageBlend, stageFor } from "../../src/lib/scene/morph-model.ts";
 import { coreModules } from "../../src/lib/scene/core-model.ts";
 
 const point = (array: Float32Array, i: number) => [array[i * 3], array[i * 3 + 1], array[i * 3 + 2]] as const;
@@ -78,4 +78,13 @@ test("scan order is normalised field position", () => {
   assert.ok(story.scanOrder.every((s) => s >= 0 && s <= 1));
   assert.equal(Math.min(...story.scanOrder), 0);
   assert.equal(Math.max(...story.scanOrder), 1);
+});
+
+test("heroProgress completes the story within the first 35% of the hero", () => {
+  assert.equal(heroProgress(0, 600), 0);
+  assert.equal(heroProgress(120, 600), 0);
+  assert.ok(Math.abs(heroProgress(-105, 600) - 0.5) < 1e-9);
+  assert.equal(heroProgress(-210, 600), 1);
+  assert.equal(heroProgress(-900, 600), 1);
+  assert.equal(heroProgress(-10, 0), 1);
 });

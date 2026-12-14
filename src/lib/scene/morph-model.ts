@@ -27,6 +27,18 @@ const MISSING_RATIO = 0.12;
 const HALF = 0.46;
 const GAP_CENTER: [number, number, number] = [-3.3, -1.5, 1.6];
 
+/** Story progress from the hero's bounding box: the whole story plays in the first 35% of its height. */
+export function heroProgress(heroTop: number, heroHeight: number) {
+  return Math.min(1, Math.max(0, -heroTop / Math.max(1, heroHeight * 0.35)));
+}
+
+/** Browser-only: story progress of the hero, measured below the sticky site header. */
+export function readHeroProgress(hero: HTMLElement) {
+  const rect = hero.getBoundingClientRect();
+  const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  return heroProgress(rect.top - Math.max(0, header), rect.height);
+}
+
 export function stageFor(progress: number): Stage {
   if (progress < FIELD_END) return "field";
   if (progress < SYSTEM_END) return "system";
@@ -133,5 +145,5 @@ export function buildStory(count: number, seed: number): Story {
     product.set([m.x + local[0], m.y + local[1], m.z + local[2]], i * 3);
   }
 
-  return { field, system, product, missing, scanOrder, nodes, edges, nodeCount: NODE_COUNT, decision: [3.2, 0.4, 0], gapCenter: GAP_CENTER };
+  return { field, system, product, missing, scanOrder, nodes, edges, nodeCount: NODE_COUNT, decision: [2.7, 2.3, -2.7], gapCenter: GAP_CENTER };
 }
