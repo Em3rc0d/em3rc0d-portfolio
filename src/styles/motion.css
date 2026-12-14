@@ -5,3 +5,4 @@
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .scene-runtime { display: none !important; }
 }
+@media (prefers-reduced-motion: reduce) { .cinema-scene-slot { display: none !important; } }

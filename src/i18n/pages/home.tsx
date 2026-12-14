@@ -125,6 +125,7 @@ const pipelines: Record<Locale, Record<string, Pipeline>> = {
 
 const visualCopy = {
   en: {
+    captions: ["Raw signal: scattered, noisy, incomplete.", "Organized: sources connected, gaps kept visible.", "A decision you can act on — and what is still unknown."], decision: "DECISION",
     builder: "01 / BUILDER", viewCv: "View CV", all: "View all projects", more: "More projects exploring different problems, technologies and domains.",
     contact: "Work with me", invitation: "Hiring an engineer or planning a software project? See my work and get in touch.", about: "More about me", city: "Lima, Peru",
     field: "FIELD", system: "SYSTEM", product: "PRODUCT", motto: <>REAL DATA.<br/>USEFUL SYSTEMS.</>,
@@ -135,6 +136,7 @@ const visualCopy = {
     illustration: "Conceptual audio-to-event pipeline",
   },
   es: {
+    captions: ["Señal cruda: dispersa, ruidosa, incompleta.", "Organizada: fuentes conectadas, vacíos visibles.", "Una decisión accionable, y lo que aún no se sabe."], decision: "DECISIÓN",
     builder: "01 / CONSTRUCTOR", viewCv: "Ver CV", all: "Ver todos los proyectos", more: "Más proyectos que exploran distintos problemas, tecnologías y dominios.",
     contact: "Trabajemos juntos", invitation: "¿Buscas un ingeniero o necesitas desarrollar un sistema? Revisa mis proyectos y conversemos.", about: "Más sobre mí", city: "Lima, Perú",
     field: "CAMPO", system: "SISTEMA", product: "PRODUCTO", motto: <>DATOS REALES.<br/>SISTEMAS ÚTILES.</>,
@@ -145,6 +147,7 @@ const visualCopy = {
     illustration: "Flujo conceptual de audio a eventos",
   },
   pt: {
+    captions: ["Sinal bruto: disperso, ruidoso, incompleto.", "Organizado: fontes conectadas, lacunas visíveis.", "Uma decisão acionável — e o que ainda não se sabe."], decision: "DECISÃO",
     builder: "01 / CONSTRUTOR", viewCv: "Ver CV", all: "Ver todos os projetos", more: "Mais projetos explorando diferentes problemas, tecnologias e domínios.",
     contact: "Vamos trabalhar juntos", invitation: "Contratando um engenheiro ou planejando um projeto de software? Conheça meu trabalho e entre em contato.", about: "Mais sobre mim", city: "Lima, Peru",
     field: "CAMPO", system: "SISTEMA", product: "PRODUTO", motto: <>DADOS REAIS.<br/>SISTEMAS ÚTEIS.</>,
@@ -165,9 +168,13 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
   const more = deeperOrder.flatMap((slug) => systemCases.filter((system) => system.slug === slug && system.publicability !== "PRIVATE"));
 
   return <main id="main-content" className="portfolio-cinema" lang={locale} tabIndex={-1}>
-    <section className="cinema-hero" aria-labelledby="cinema-title">
+    <section className="cinema-hero" aria-labelledby="cinema-title" data-scene-ready="false" data-scene-stage="field">
       <Image className="cinema-background hero-background" src="/media/portfolio/builder.webp" alt="" fill priority sizes="100vw"/>
       <div className="cinema-hero-shade"/>
+      <div className="cinema-scene-slot" data-scene-slot aria-hidden="true">
+        <span className="cinema-scene-label cinema-decision-label">{v.decision}</span>
+        <span className="cinema-scene-label cinema-gap-label">{t.principlesList[0].code}</span>
+      </div>
       <div className="container cinema-hero-inner">
         <div className="cinema-hero-copy">
           <p className="cinema-eyebrow">{v.builder} · {t.eyebrow}</p>
@@ -179,9 +186,10 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
             <Link href={localePath(locale,"/contact")} className="button">{t.contact}<span aria-hidden="true">→</span></Link>
           </div>
         </div>
+        <div className="cinema-stage-captions">{(["field","system","product"] as const).map((stage,index)=><p key={stage} className="cinema-stage-caption" data-caption={stage}>{v.captions[index]}</p>)}</div>
         <aside className="cinema-coordinates" aria-hidden="true"><span>LIM / PE</span><span>EM / 2026</span><span>FIELD → SYSTEM → PRODUCT</span><p>{v.motto}</p></aside>
         <div className="cinema-pipeline">
-          {[{title:v.field,body:t.legendField},{title:v.system,body:t.legendSystem},{title:v.product,body:t.legendProduct}].map((step,index)=><div key={step.title}>
+          {[{stage:"field",title:v.field,body:t.legendField},{stage:"system",title:v.system,body:t.legendSystem},{stage:"product",title:v.product,body:t.legendProduct}].map((step,index)=><div key={step.title} data-stage={step.stage}>
             <span className="cinema-pipeline-rule" aria-hidden="true">{index === 0 ? "◉" : "»"}</span><span><b>{step.title}</b><small>{step.body}</small></span>
           </div>)}
         </div>
