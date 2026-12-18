@@ -81,6 +81,7 @@ export type NoteTerritory =
 export interface NoteSection {
   heading: string;
   body: string;
+  demo?: { label: string; href: string };
 }
 
 export interface NoteRecord {
