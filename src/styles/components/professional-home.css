@@ -57,7 +57,7 @@
 .professional-facts{margin:0}
 .professional-facts div{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid #b9c1b6}
 .professional-facts div:last-child{border-bottom:1px solid #b9c1b6}
-.professional-facts dt{font-family:var(--font-mono),monospace;font-size:.75rem;letter-spacing:.08em;color:#68736e}
+.professional-facts dt{font-family:var(--font-mono),monospace;font-size:.75rem;letter-spacing:.08em;color:#59645f}
 .professional-facts dd{margin:0;font-size:.9375rem;font-weight:500}
 .professional-contact{padding:5rem 0}
 .professional-contact-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:4rem;align-items:end}
