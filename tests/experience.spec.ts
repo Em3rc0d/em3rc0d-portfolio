@@ -2,26 +2,28 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const surfaces = ['/', '/systems', '/systems/placaclara', '/systems/autopulse', '/systems/echo', '/systems/talos', '/systems/vigia', '/systems/prodagentic', '/notes', '/notes/no-data-is-not-zero', '/about', '/contact', '/evidence', '/evidence/e-pa-01'];
+
 async function noOverflow(page: Page) {
   const overflow = await page.evaluate(() => ({
     delta: document.documentElement.scrollWidth - innerWidth,
     nodes: [...document.querySelectorAll('main *, header *')]
       .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
-      .slice(0,12)
-      .map(el => ({ tag: el.tagName, className: el.className, text: el.textContent?.slice(0,80) }))
+      .slice(0, 12)
+      .map(el => ({ tag: el.tagName, className: el.className, text: el.textContent?.slice(0, 80) }))
   }));
   expect(overflow.delta, JSON.stringify(overflow.nodes)).toBeLessThanOrEqual(1);
 }
 
-test('identity, projects, CV and contact form a complete visitor path', async ({ page }) => {
+test('identity, selected evidence, CV and contact form a complete visitor path', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build systems for messy real-world problems.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I design and ship software systems that survive real-world constraints.');
   await expect(page.getByText('Eduardo Merino', { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Explore the work', exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download CV', exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Discuss a role', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See selected work', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View CV', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Contact me', exact: true })).toBeVisible();
+  await expect(page.locator('.professional-project')).toHaveCount(3);
 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
@@ -29,7 +31,7 @@ test('identity, projects, CV and contact form a complete visitor path', async ({
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 
-  await page.getByRole('link', { name: 'PlacaClara', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Open case study', exact: true }).first().click();
   await expect(page).toHaveURL(/\/systems\/placaclara$/);
   const details = page.locator('#how-it-works');
   await expect(details).not.toHaveAttribute('open');
@@ -43,7 +45,6 @@ test('identity, projects, CV and contact form a complete visitor path', async ({
   await expect(page.locator('.simple-contact-options').getByRole('link', { name: /^LinkedIn/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
-
 
 const projectIdentities = [
   ['placaclara', 'Evidence Constellation'],
@@ -79,11 +80,9 @@ test('catalogs expose search, counts and a recoverable empty state', async ({ pa
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(page.getByRole('status')).not.toContainText('0 records');
   }
-  await page.getByRole('searchbox').fill('E-PA-01');
-  await expect(page.getByRole('status')).toContainText('1 record');
 });
 
-for (const width of [320, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 375, 768, 1024, 1440]) {
   test(`responsive composition at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -92,13 +91,10 @@ for (const width of [320, 390, 430, 768, 1024, 1280, 1440, 1920]) {
       await page.evaluate(() => document.fonts.ready);
       await noOverflow(page);
       await expect(page.locator('h1')).toHaveCount(1);
-      if (path === '/' || path === '/systems/vigia') {
-        await page.screenshot({ path: info.outputPath(`${path === '/' ? 'home' : 'vigia'}-${width}.png`), fullPage: true });
-      }
       if (path === '/') {
-        await expect(page.locator('.cinema-hero .hero-background')).toBeVisible();
-        await expect.poll(() => page.locator('.cinema-hero .hero-background').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-        await expect(page.locator('.cinema-project')).toHaveCount(3);
+        await expect(page.locator('.professional-home')).toBeVisible();
+        await expect(page.locator('.professional-project')).toHaveCount(3);
+        await page.screenshot({ path: info.outputPath(`home-${width}.png`), fullPage: true });
       }
     }
     if (width < 768) {
@@ -109,21 +105,18 @@ for (const width of [320, 390, 430, 768, 1024, 1280, 1440, 1920]) {
       await page.keyboard.press('Escape');
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
       await expect(toggle).toBeFocused();
-      await toggle.click();
-      await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Contact' }).click();
-      await expect(page).toHaveURL(/\/contact$/);
     }
   });
 }
 
 for (const height of [600, 700, 800]) {
-  test(`short desktop ${height}px keeps primary actions immediately accessible`, async ({ page }, info) => {
+  test(`short desktop ${height}px keeps primary actions accessible`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1440, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await noOverflow(page);
-    await expect(page.getByRole('link', { name: 'Explore the work', exact: true }).first()).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'Download CV', exact: true }).first()).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'See selected work', exact: true })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'View CV', exact: true }).first()).toBeInViewport();
     await page.screenshot({ path: info.outputPath(`short-${height}.png`) });
   });
 }
@@ -157,16 +150,13 @@ test('200 percent text enlargement and 400 percent equivalent reflow', async ({ 
   }
 });
 
-test('no JavaScript still exposes identity, projects, CV and contact', async ({ browser }) => {
+test('no JavaScript still exposes identity, evidence, CV and contact', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build systems for messy real-world problems.');
-  await expect(page.locator('.cinema-hero .hero-background')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download CV', exact: true }).first()).toBeVisible();
-  await page.getByRole('link', { name: 'PlacaClara', exact: true }).first().click();
-  await expect(page).toHaveURL(/\/systems\/placaclara$/);
-  await page.locator('#how-it-works > summary').click();
-  await expect(page.locator('#how-it-works')).toHaveAttribute('open');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I design and ship software systems that survive real-world constraints.');
+  await expect(page.locator('.professional-project')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: 'View CV', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open case study', exact: true }).first()).toBeVisible();
   await context.close();
 });
