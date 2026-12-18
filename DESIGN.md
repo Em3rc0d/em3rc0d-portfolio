@@ -76,11 +76,27 @@ This branch is not production authority until its preview and repository checks 
 
 | Check | Status |
 | --- | --- |
-| Vercel preview build | NOT_RUN |
-| TypeScript / build | NOT_RUN |
-| Portfolio CI / browser suite | NOT_RUN |
-| 320 / 375 / 768 / 1024 / 1440 visual review | NOT_RUN |
-| reduced motion / keyboard / contrast | NOT_RUN |
+| Vercel preview build | PASS — `ce8ac39`, preview READY |
+| TypeScript / build | PASS — Portfolio CI |
+| Portfolio CI / browser suite | PASS — Portfolio CI + V2 Experience Quality |
+| 320 / 375 / 768 / 1024 / 1440 visual review | PASS — Playwright screenshots inspected at 320 / 768 / 1440 |
+| reduced motion / keyboard / contrast | PASS — browser suite; initial 4.22:1 metadata defect corrected before acceptance |
 | production smoke after merge | NOT_APPLICABLE until release |
 
 The prior cinematic/Three.js experiment is historical and not design authority for this candidate.
+
+
+## Candidate acceptance — 2026-12-18
+
+Exact accepted head before documentation closeout: `ce8ac394cf5d2ebe265520b822168cdcf98683ad`.
+
+Observed gates:
+
+- Portfolio CI: PASS (lint, typecheck, build).
+- V2 Experience Quality: PASS (payload, unit, responsive, WCAG 2.2 AA, no-JS/i18n, interaction, release smoke).
+- Vercel preview: READY.
+- Browser screenshots inspected at 1440, 768 and 320 px: hierarchy, density and responsive stacking accepted.
+- First browser run correctly failed on a 4.22:1 profile metadata contrast defect and stale cinematic i18n selectors; both were corrected before acceptance.
+- Homepage global Three.js runtime removed from the shell; the new home exposes zero canvas elements.
+
+Production remains unchanged until this PR is merged to `main`.
